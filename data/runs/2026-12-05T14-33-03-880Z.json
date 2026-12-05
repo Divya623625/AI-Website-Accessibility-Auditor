@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-05T14-33-03-880Z",
+  "startedAt": "2026-12-05T14:33:03.880Z",
+  "pages": [
+    {
+      "url": "file:///C:/Users/Divya%20p/Desktop/AI%20Website%20Accessibility%20Auditor/a11y-auditor/test/page.html",
+      "title": "Test page",
+      "pageShot": "data\\shots\\2026-12-05T14-33-03-880Z\\page-0.png",
+      "violations": [],
+      "passes": 20,
+      "error": null
+    }
+  ]
+}

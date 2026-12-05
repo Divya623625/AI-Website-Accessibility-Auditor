@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-03T18-35-07-854Z",
+  "startedAt": "2026-12-03T18:35:07.855Z",
+  "pages": [
+    {
+      "url": "--no-ai",
+      "title": null,
+      "pageShot": null,
+      "violations": [],
+      "passes": 0,
+      "error": "page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"--no-ai\", waiting until \"networkidle\"\u001b[22m\n"
+    }
+  ]
+}

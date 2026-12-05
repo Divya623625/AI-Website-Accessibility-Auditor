@@ -1,0 +1,17 @@
+{
+  "name": "a11y-auditor",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": { "a11y": "src/cli.js" },
+  "scripts": {
+    "audit": "node src/cli.js audit",
+    "report": "node src/cli.js report",
+    "baseline": "node src/cli.js baseline",
+    "regress": "node src/cli.js regress"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.40.0",
+    "@axe-core/playwright": "^4.10.0",
+    "playwright": "^1.49.0"
+  }
+}

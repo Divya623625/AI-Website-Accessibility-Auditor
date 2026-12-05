@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-05T14-30-12-946Z",
+  "startedAt": "2026-12-05T14:30:12.946Z",
+  "pages": [
+    {
+      "url": "file:///C:/Users/Divya%20p/Desktop/AI%20Website%20Accessibility%20Auditor/a11y-auditor/test/page.html",
+      "title": "Test page",
+      "pageShot": "data\\shots\\2026-12-05T14-30-12-946Z\\page-0.png",
+      "violations": [
+        {
+          "fingerprint": "file:///C:/Users/Divya%20p/Desktop/AI%20Website%20Accessibility%20Auditor/a11y-auditor/test/page.html|image-alt|img",
+          "rule": "image-alt",
+          "impact": "critical",
+          "help": "Images must have alternative text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=playwright",
+          "wcag": [
+            "wcag2a",
+            "wcag111"
+          ],
+          "selector": "img",
+          "html": "<img src=\"data:image/gif;base64,R0lGODlhAQABAAAAACw=\">",
+          "summary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+          "shot": "data\\shots\\2026-12-05T14-30-12-946Z\\el-0-0.png",
+          "ai": null
+        }
+      ],
+      "passes": 19,
+      "error": null
+    }
+  ]
+}
