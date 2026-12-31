@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AccessLens</title>
+<style>
+  :root { --bg:#f7f9fc; --card:#fff; --ink:#14213d; --line:#c9d2e3; --blue:#1d4ed8;
+          --critical:#a4161a; --serious:#9a4a00; --moderate:#6b5a00; --minor:#475569; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:1rem/1.6 Verdana, system-ui, sans-serif; }
+  main { max-width:52rem; margin:auto; padding:2rem 1rem; }
+  h1 { font-size:2.5rem; margin:0; }
+  label { display:block; font-weight:bold; margin-top:1.5rem; }
+  .row { display:flex; gap:.5rem; flex-wrap:wrap; }
+  input, button { font:inherit; padding:.75rem 1rem; border:2px solid var(--ink); border-radius:4px; }
+  input { flex:1; min-width:14rem; }
+  button { background:var(--blue); border-color:var(--blue); color:#fff; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:wait; }
+  :focus-visible { outline:3px solid #f59e0b; outline-offset:2px; }
+  #counts { display:flex; flex-wrap:wrap; gap:1.5rem; margin:1.5rem 0; }
+  #counts b { display:block; font-size:2rem; }
+  details { background:var(--card); border:1px solid var(--line); border-left:8px solid var(--minor); margin:.75rem 0; padding:.75rem 1rem; }
+  summary { cursor:pointer; font-weight:bold; }
+  .critical { border-left-color:var(--critical); } .serious { border-left-color:var(--serious); }
+  .moderate { border-left-color:var(--moderate); }
+  pre { white-space:pre-wrap; overflow-wrap:anywhere; background:var(--bg); padding:.75rem; }
+  img { max-width:100%; border:1px solid var(--line); }
+  .item { border-top:1px solid var(--line); padding-top:.75rem; margin-top:.75rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>AccessLens</h1>
+  <p>Check a web page for accessibility problems.</p>
+  <form id="form">
+    <label for="url">Web page address</label>
+    <div class="row">
+      <input id="url" type="url" required placeholder="https://example.com">
+      <button id="go">Check page</button>
+    </div>
+  </form>
+  <p id="status" role="status"></p>
+  <div id="counts"></div>
+  <div id="results"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const levels = ['critical', 'serious', 'moderate', 'minor'];
+// textContent only: HTML from audited sites is shown as text, never run.
+const el = (tag, text, cls) => {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+};
+
+function show(page) {
+  const all = page.violations;
+  $('status').textContent = all.length
+    ? `Found ${all.length} problems on “${page.title}”. Open a row to see details.`
+    : `No automatic problems found on “${page.title}”. Manual testing is still needed.`;
+
+  for (const level of levels) {
+    const box = el('div', level);
+    box.prepend(el('b', String(all.filter((v) => v.impact === level).length)));
+    $('counts').append(box);
+  }
+
+  const groups = {};
+  for (const v of all) (groups[v.rule] ??= []).push(v);
+  const rank = (list) => levels.indexOf(list[0].impact);
+
+  for (const list of Object.values(groups).sort((a, b) => rank(a) - rank(b))) {
+    const first = list[0];
+    const group = el('details', '', first.impact);
+    group.append(el('summary', `${first.impact}: ${first.help} (${list.length})`));
+    const link = el('a', 'How to fix this kind of problem');
+    link.href = first.helpUrl;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    group.append(link);
+    for (const v of list) {
+      const item = el('div', '', 'item');
+      item.append(el('pre', v.html), el('p', v.summary));
+      if (v.shot) {
+        const img = el('img');
+        img.src = v.shot;
+        img.alt = `Screenshot of the element with this problem: ${v.selector}`;
+        item.append(img);
+      }
+      group.append(item);
+    }
+    $('results').append(group);
+  }
+}
+
+$('form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  $('go').disabled = true;
+  $('counts').replaceChildren();
+  $('results').replaceChildren();
+  $('status').textContent = 'Checking the page. This can take up to a minute.';
+  try {
+    const res = await fetch('/audit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: $('url').value }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error);
+    show(data);
+  } catch (e) {
+    $('status').textContent = e.message === 'Failed to fetch'
+      ? 'The server is not running. Start it with: node src/server.js'
+      : e.message;
+  } finally {
+    $('go').disabled = false;
+  }
+});
+</script>
+</body>
+</html>

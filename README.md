@@ -51,3 +51,7 @@ The tool works fully without it.
 - Keyboard and focus-order testing
 - Sitemap crawling
 - Summary score in the report
+
+## Web page
+Run `node src/server.js`, open http://localhost:3000, and paste a web address.
+It runs only on your own computer.
