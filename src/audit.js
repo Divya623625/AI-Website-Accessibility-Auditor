@@ -2,6 +2,7 @@ import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { extraChecks } from './checks.js';
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 const RANK = { critical: 0, serious: 1, moderate: 2, minor: 3 };
@@ -69,6 +70,7 @@ async function auditOne(browser, url, shotDir, idx, maxShots) {
         });
       }
     }
+    violations.push(...(await extraChecks(page, url)));
 
     let shots = 0;
     for (const i of screenshotOrder(violations)) {
