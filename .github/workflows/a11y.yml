@@ -8,6 +8,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci || npm install
+      - run: node --test test/regress.test.js
       - run: npx playwright install --with-deps chromium
       - name: Audit the test page
         run: |
