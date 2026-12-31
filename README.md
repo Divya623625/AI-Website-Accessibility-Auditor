@@ -38,11 +38,11 @@ Run `node src/server.js`, open http://localhost:3000, and paste a web address.
 It runs only on your own computer.
 
 ## Accuracy test
-`node src/evaluate.js` audits a test page with 8 planted problems.
-AccessLens detected 8 of 8.
+`node src/evaluate.js` audits a test page with 9 planted problems.
+AccessLens detected 9 of 9.
 
-Two of the checks (useless image descriptions and mouse-only controls) are my own,
-written for cases on this test page, so this score does not show
-how the tool performs on other sites.
+Three of the checks (useless image descriptions, mouse-only controls and
+invisible keyboard focus) are my own, written for cases on this test page,
+so this score does not show how the tool performs on other sites.
 
 ![GitHub Action catching a new issue](docs/ci-fail.png)

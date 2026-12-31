@@ -13,6 +13,7 @@ const planted = [
   { name: 'Link has no name', rule: 'link-name', id: 'empty-link' },
   { name: 'Image description is useless', id: 'useless-alt' },
   { name: 'Control works only with a mouse', id: 'click-only' },
+  { name: 'Keyboard focus is invisible', rule: 'focus-not-visible', id: 'no-focus' },
 ];
 
 const url = pathToFileURL(path.resolve('test/planted.html')).href;
