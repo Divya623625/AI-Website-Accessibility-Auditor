@@ -63,3 +63,5 @@ AccessLens detected 8 of 8.
 Two of the checks (useless image descriptions and mouse-only controls) are my own,
 written for cases on this test page, so this score does not show
 how the tool performs on other sites.
+
+![GitHub Action catching a new issue](docs/ci-fail.png)
