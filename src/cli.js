@@ -16,6 +16,15 @@ if (cmd === 'audit') {
   const startedAt = new Date().toISOString();
   console.log(`Auditing ${urls.length} page(s)...`);
   let pages = await auditUrls(urls, { runId: id, maxShots: config.maxShotsPerPage });
+
+  // A page that did not load has not been checked, so never save it as a clean result.
+  const failed = pages.filter((p) => p.error);
+  if (failed.length) {
+    for (const p of failed) console.error(`Could not check ${p.url}: ${p.error.split('\n')[0]}`);
+    console.error('Audit failed. Nothing was saved.');
+    process.exit(2);
+  }
+
   if (!process.argv.includes('--no-ai')) pages = await enrichPages(pages, { maxFindings: config.maxAiFindingsPerPage });
   const run = { id, startedAt, pages };
   await saveRun(run);
