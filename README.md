@@ -46,3 +46,8 @@ invisible keyboard focus) are my own, written for cases on this test page,
 so this score does not show how the tool performs on other sites.
 
 ![GitHub Action catching a new issue](docs/ci-fail.png)
+
+## Check several pages
+`node src/crawl.js https://example.com 5` checks the starting page and pages it
+links to on the same site (up to 25). Results are in `report/site.html`.
+It only follows links found on the starting page.
