@@ -1,7 +1,5 @@
-# AccessLens
-
-A website accessibility auditor that scans pages with Playwright and axe-core,
-saves every run, and fails a build when accessibility gets worse.
+# AccessLens: website accessibility auditor
+Built an accessibility auditing tool with Playwright and axe-core, with custom checks, element screenshots, run history and HTML reports. Added regression testing in GitHub Actions that fails a pull request when new serious issues appear on a test page.
 
 ![Accessibility report](docs/report.png)
 
