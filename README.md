@@ -33,23 +33,6 @@ node src/cli.js regress     # exit code 1 if new critical/serious issues appear
 ```
 A GitHub Actions workflow in `.github/workflows` runs this on pull requests.
 
-## Optional AI analysis
-Set `ANTHROPIC_API_KEY` and run the audit without `--no-ai`.
-The tool works fully without it.
-
-## Limitations
-- Automated tools find only a portion of real accessibility problems.
-  Manual testing with a keyboard and screen reader is still needed.
-- AI explanations can be wrong, so they are labeled with a false-positive risk.
-- Screenshots are limited to 10 elements per page and skip shadow DOM and iframes.
-- Issues are matched by CSS selector, so a big markup change can show an old
-  issue as new.
-
-## Roadmap
-- Keyboard and focus-order testing
-- Sitemap crawling
-- Summary score in the report
-
 ## Web page
 Run `node src/server.js`, open http://localhost:3000, and paste a web address.
 It runs only on your own computer.
