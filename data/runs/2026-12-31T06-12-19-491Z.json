@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-31T06-12-19-491Z",
+  "startedAt": "2026-12-31T06:12:19.491Z",
+  "pages": [
+    {
+      "url": "http://127.0.0.1:8123/",
+      "title": "Test page",
+      "pageShot": "data\\shots\\2026-12-31T06-12-19-491Z\\page-0.png",
+      "violations": [],
+      "passes": 20,
+      "error": null
+    }
+  ]
+}
